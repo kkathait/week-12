@@ -8,20 +8,20 @@ import matplotlib.pyplot as plt
 def update_board(current_board):
     # your code here ...
 
-    # Get the number of rows and columns
+    # Get the dimensions of the board
     rows, cols = current_board.shape
 
     # Create a new board filled with zeros
-    updated_board = np.zeros((rows, cols), dtype=int)
+    updated_board = np.zeros(current_board.shape, dtype=int)
 
-    # Loop through every cell on the board
+    # Loop through every cell
     for i in range(rows):
         for j in range(cols):
 
             # Count the living neighbors
             neighbors = 0
 
-            # Check all surrounding cells
+            # Check all 8 surrounding positions
             for di in [-1, 0, 1]:
                 for dj in [-1, 0, 1]:
 
@@ -29,32 +29,32 @@ def update_board(current_board):
                     if di == 0 and dj == 0:
                         continue
 
-                    # Get the neighbor's position
+                    # Calculate the neighbor's position
                     ni = i + di
                     nj = j + dj
 
-                    # Make sure the neighbor is within the board
+                    # Make sure the neighbor is inside the board
                     if 0 <= ni < rows and 0 <= nj < cols:
                         neighbors += current_board[ni, nj]
 
             # Apply the Game of Life rules
             if current_board[i, j] == 1:
 
-                # A living cell survives with 2 or 3 neighbors
+                # Living cells survive with 2 or 3 neighbors
                 if neighbors == 2 or neighbors == 3:
                     updated_board[i, j] = 1
 
-                # Otherwise, the living cell dies
+                # Otherwise, they die
                 else:
                     updated_board[i, j] = 0
 
-            # A dead cell becomes alive with exactly 3 neighbors
             else:
+
+                # Dead cells become alive with exactly 3 neighbors
                 if neighbors == 3:
                     updated_board[i, j] = 1
 
-    updated_board = current_board
-
+    # Return the updated board
     return updated_board
 
 
